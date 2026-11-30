@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow is a study planner dashboard for organizing active tasks, study resources, and completed work.">
+  <meta name="author" content="Cean Arren U. Lactaotao">
+  <meta name="theme-color" content="#1f3a5f">
+  <link rel="icon" type="image/png" href="https://www.usm.edu.ph/wp-content/uploads/2024/07/usm_logo_1954_32_32.png">
+  <title>TaskFlow &amp; Study Planner Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <table border="0" cellpadding="10" cellspacing="0">
+    <tbody>
+      <tr>
+        <td colspan="2">
+          <div class="header-bar">
+            <h1>TaskFlow &amp; Study Planner Dashboard</h1>
+            <div class="header-actions">
+              <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Dark mode</button>
+              <button type="button" class="print-btn" id="print-btn">Print</button>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="2">
+          <nav class="top-nav" aria-label="Primary Navigation">
+            <a class="navigation-link" href="#overview">Dashboard</a>
+            <a class="navigation-link" href="#active">Active Tasks</a>
+            <a class="navigation-link" href="#resources">Resources</a>
+            <a class="navigation-link" href="#videos">Videos</a>
+            <a class="navigation-link" href="#completed">Completed</a>
+            <a class="navigation-link" href="#contact">Contact</a>
+          </nav>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="sidebar-cell" id="sidebar-cell">
+          <div class="sidebar-header">
+            <h3>QUICK MENU</h3>
+            <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-expanded="true">Hide menu</button>
+          </div>
+          <ul id="sidebar-menu">
+            <li><a class="sidebar-link" href="#overview">Dashboard</a></li>
+            <li><a class="sidebar-link" href="#active">Active Tasks</a></li>
+            <li><a class="sidebar-link" href="#resources">Resources</a></li>
+            <li><a class="sidebar-link" href="#videos">Videos</a></li>
+            <li><a class="sidebar-link" href="#completed">Completed</a></li>
+            <li><a class="sidebar-link" href="#contact">Contact</a></li>
+          </ul>
+        </td>
+        <td class="content-cell">
+          <section id="overview" class="dashboard-section">
+            <h2>Dashboard Overview</h2>
+            <p>Welcome, <strong class="student-name">Cean Arren U. Lactaotao</strong> (1-BSCS-A). Organize tasks and track deadlines easily.</p>
+          </section>
+
+          <section id="active" class="dashboard-section">
+            <h2>Active Tasks</h2>
+
+            <div class="task-controls">
+              <div class="task-search-group">
+                <label for="task-search">Search tasks</label>
+                <input id="task-search" class="task-search" type="search" placeholder="Search active tasks" aria-label="Search active tasks">
+              </div>
+
+              <div class="task-toolbar">
+                <div class="filter-group" role="group" aria-label="Filter tasks by status">
+                  <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+                  <button type="button" class="filter-btn" data-filter="active">Active</button>
+                  <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                <button type="button" class="sort-btn" id="sort-tasks">Sort A-Z</button>
+              </div>
+
+              <div class="progress-wrapper">
+                <div class="progress-header">
+                  <span>Task progress</span>
+                  <output id="task-progress-text" for="task-progress">0 of 2 tasks complete</output>
+                </div>
+                <progress id="task-progress" value="0" max="2">0%</progress>
+              </div>
+            </div>
+
+            <ul class="task-list" id="task-list">
+              <li class="task-item">
+                <label>
+                  <input type="checkbox" class="task-checkbox">
+                  <span>Finish Challenge #3 Layout</span>
+                </label>
+              </li>
+              <li class="task-item">
+                <label>
+                  <input type="checkbox" class="task-checkbox">
+                  <span>Review CSS styling</span>
+                </label>
+              </li>
+            </ul>
+            <p class="task-empty" id="task-empty" role="status">No matching tasks found.</p>
+          </section>
+
+          <section id="resources" class="dashboard-section">
+            <h2>Study Resources</h2>
+            <p>Quick references and links to support your learning progress.</p>
+          </section>
+
+          <section id="videos" class="dashboard-section">
+            <h2>Video Resources</h2>
+
+            <h3>Embedded Video</h3>
+            <div class="video-container">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/2q7GHmzhvUs?si=7vtQUp0Zm5uSOH4R"
+                title="Study Planner Embedded Video"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+
+            <h3>Local MP4 Video</h3>
+            <div class="video-container">
+              <video controls preload="metadata">
+                <source src="videos/study-video.mp4" type="video/mp4">
+                Your browser does not support the HTML5 video tag.
+              </video>
+            </div>
+          </section>
+
+          <section id="completed" class="dashboard-section">
+            <h2>Completed Tasks</h2>
+            <p>Milestones and finished assignments tracking record.</p>
+          </section>
+
+          <section id="contact" class="dashboard-section">
+            <h2>Settings / Contact</h2>
+            <p>Update your preferences or send us a quick message below.</p>
+            <form class="dashboard-form" action="#" method="post">
+              <div class="form-group">
+                <label for="full-name">Full Name</label>
+                <input type="text" id="full-name" name="full_name" placeholder="Cean Arren U. Lactaotao" required>
+              </div>
+              <div class="form-group">
+                <label for="course-section">Course &amp; Section</label>
+                <input type="text" id="course-section" name="course_section" placeholder="e.g., 1-BSCS-A">
+              </div>
+              <div class="form-group">
+                <label for="message">Message / Feedback</label>
+                <textarea id="message" name="message" rows="4" placeholder="Enter your feedback or task notes..." required></textarea>
+              </div>
+              <button type="submit" class="btn-submit">Submit Feedback</button>
+            </form>
+          </section>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="2">
+          <p class="footer-text">TaskFlow &amp; Study Planner Dashboard &copy; 2026 Cean Arren U. Lactaotao</p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">&uarr;</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
